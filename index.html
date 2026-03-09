@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NHL Fantasy Matchup-trekning</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>NHL Fantasy Matchup-trekning</h1>
+      <p>Legg inn ett lag per linje og trekk tilfeldige matchups.</p>
+
+      <label for="teams">Lagliste</label>
+      <textarea
+        id="teams"
+        rows="12"
+        placeholder="Eksempel:\nLynx\nPuck Pirates\nFrozen Giants"
+      ></textarea>
+
+      <button id="drawBtn" type="button">Trekk matchups</button>
+
+      <section aria-live="polite" class="results">
+        <h2>Resultat</h2>
+        <ul id="matchups"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
