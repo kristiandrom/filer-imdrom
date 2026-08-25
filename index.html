@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c5c">
+  <title>Malaysia 2027 🌴</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3yn5W3gE2i4nq7jMZ3z4ZKjMZB09E=" crossorigin="">
+  <style>
+    :root{--ink:#12343b;--muted:#5d7478;--paper:#fffaf2;--sea:#1d8fb4;--road:#e28b45;--air:#7856c5;--accent:#e56b5d;--panel:#ffffff;--line:#dde8e7}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    body{min-height:100%;overflow-x:hidden}
+    .hero{padding:18px 18px 12px;background:linear-gradient(135deg,#fff8ec 0%,#eaf8f6 100%);border-bottom:1px solid #dcebea}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1.05;margin:5px 0 5px;color:#0b4652;font-weight:700}
+    .subtitle{font-size:15px;color:var(--muted);line-height:1.4}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+    .chip{background:rgba(255,255,255,.9);border:1px solid #d8e7e5;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    #map{height:62vh;min-height:470px;width:100%;background:#dceef4}
+    .leaflet-control-attribution{font-size:9px!important}
+    .marker-pin{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--accent);box-shadow:0 2px 9px rgba(0,0,0,.28);font-weight:900;color:#173a42;font-size:13px}
+    .marker-pin.transfer{border-color:#8da3a8;background:#f6fbfb;color:#466168}
+    .marker-pin.airport{border-color:var(--air)}
+    .marker-pin.jetty{border-color:var(--sea)}
+    .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+    .leaflet-popup-content{margin:15px 16px;min-width:220px}
+    .popup-step{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;color:var(--accent);margin-bottom:4px}
+    .popup-title{font-size:17px;font-weight:850;line-height:1.2;color:#123b44}
+    .popup-dates{font-size:13px;font-weight:700;color:#4f696e;margin-top:5px}
+    .popup-note{font-size:13px;color:#52686d;line-height:1.4;margin-top:7px}
+    .popup-link{display:inline-block;margin-top:11px;padding:8px 11px;background:#0f5869;color:#fff!important;border-radius:9px;text-decoration:none;font-size:12px;font-weight:800}
+    .route-label{font-size:11px;font-weight:850;background:rgba(255,255,255,.92);border:1px solid rgba(20,60,70,.15);border-radius:999px;padding:3px 7px;white-space:nowrap;color:#244a52;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+    .panel{padding:16px 16px 24px;background:var(--paper)}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;box-shadow:0 3px 14px rgba(25,75,80,.06)}
+    .legend-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:750;color:#48666c}
+    .swatch{width:28px;height:4px;border-radius:10px}.swatch.boat{background:var(--sea)}.swatch.road{background:var(--road)}.swatch.air{background:repeating-linear-gradient(90deg,var(--air) 0 7px,transparent 7px 11px)}
+    .section-title{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin:6px 0 11px;color:#143f49}
+    .timeline{display:grid;gap:9px}
+    .stop{display:grid;grid-template-columns:38px 1fr;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:0 2px 9px rgba(25,75,80,.05)}
+    .num{width:34px;height:34px;border-radius:50%;background:#fce7df;color:#a8453b;display:grid;place-items:center;font-weight:900}
+    .stop h3{margin:0 0 3px;font-size:15px;color:#153e47}.stop p{margin:0;font-size:12.5px;line-height:1.4;color:#607479}.date{font-weight:850;color:#3d5c62!important;margin-bottom:2px!important}
+    .smallnote{margin-top:13px;font-size:11px;line-height:1.45;color:#6b7e82}
+    @media(min-width:820px){body{display:grid;grid-template-columns:minmax(340px,430px) 1fr;grid-template-rows:auto 1fr}.hero{grid-column:1;grid-row:1}.panel{grid-column:1;grid-row:2;overflow:auto}.map-wrap{grid-column:2;grid-row:1 / span 2;position:sticky;top:0;height:100vh}#map{height:100vh;min-height:700px}.timeline{gap:8px}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">Vår drømmereise</div>
+    <h1>Malaysia 2027 🌴</h1>
+    <div class="subtitle">27. juni–19. juli · Kuala Lumpur → Perhentian → Lang Tengah → Redang → Terrapuri → Kuala Lumpur</div>
+    <div class="chips"><span class="chip">21 hotellnetter</span><span class="chip">16 øynetter</span><span class="chip">3 øyer + heritage</span></div>
+  </header>
+
+  <div class="map-wrap"><div id="map" aria-label="Interaktivt kart over Malaysia-reisen"></div></div>
+
+  <main class="panel">
+    <div class="legend" aria-label="Kartforklaring">
+      <div class="legend-item"><span class="swatch air"></span>✈️ Fly</div>
+      <div class="legend-item"><span class="swatch road"></span>🚗 Bil</div>
+      <div class="legend-item"><span class="swatch boat"></span>🛥️ Båt</div>
+    </div>
+    <h2 class="section-title">Reiseruten</h2>
+    <section class="timeline" id="timeline"></section>
+    <p class="smallnote">Kartet bruker ekte kartgrunnlag og geografiske koordinater for stoppene. Linjene for fly og båt viser forbindelsen mellom stoppene, ikke en navigasjonsrute. Hotell i Kuala Lumpur er ikke valgt ennå, derfor brukes KLCC som bymarkør.</p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const stops = [
+      {step:1,name:'Kuala Lumpur',dates:'28.–30. juni',nights:'2 netter',lat:3.1579,lng:101.7117,note:'By, mat og rolig start. KLCC brukes som kartmarkør til hotell er valgt.',kind:'main'},
+      {step:null,name:'Kuala Lumpur International Airport (KUL)',dates:'30. juni',nights:'',lat:2.7456,lng:101.7072,note:'Flyplassen for KUL → KBR.',kind:'airport'},
+      {step:null,name:'Sultan Ismail Petra Airport (KBR)',dates:'30. juni',nights:'',lat:6.1669,lng:102.2930,note:'Ankomst Kelantan. Videre med bil til Kuala Besut.',kind:'airport'},
+      {step:null,name:'Kuala Besut Jetty',dates:'30. juni',nights:'',lat:5.8307,lng:102.5583,note:'Båt videre til Perhentian Besar.',kind:'jetty'},
+      {step:2,name:'Tuna Bay Island Resort',dates:'30. juni–7. juli',nights:'7 netter',lat:5.89425,lng:102.73822,note:'Perhentian Besar · Deluxe Beach Front · snorkling og strandliv.',kind:'main'},
+      {step:3,name:'Summer Bay Lang Tengah Island Resort',dates:'7.–12. juli',nights:'5 netter',lat:5.79459,lng:102.89229,note:'Lang Tengah · rolig resortøy · direkte båt fra Perhentian.',kind:'main'},
+      {step:4,name:'Laguna Redang Island Resort',dates:'12.–16. juli',nights:'4 netter',lat:5.77018,lng:103.03268,note:'Redang · Premier Sea · strand og resortliv.',kind:'main'},
+      {step:null,name:'Merang Jetty',dates:'16. juli',nights:'',lat:5.5318,lng:102.9484,note:'Båt fra Redang til fastlandet. Videre med bil.',kind:'jetty'},
+      {step:5,name:'Terrapuri Heritage Village',dates:'16.–18. juli',nights:'2 netter',lat:5.63426,lng:102.78368,note:'Setiu · Deluxe Villa · heritage, wetlands og rolig avslutning på østkysten.',kind:'main'},
+      {step:null,name:'Sultan Mahmud Airport (TGG)',dates:'18. juli',nights:'',lat:5.38264,lng:103.10336,note:'Fly TGG → KUL.',kind:'airport'},
+      {step:6,name:'Kuala Lumpur',dates:'18.–19. juli',nights:'1 natt',lat:3.1579,lng:101.7117,note:'Siste kveld i Kuala Lumpur før hjemreisen 19. juli.',kind:'main'}
+    ];
+
+    const map = L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([5.0,102.4],6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19,attribution:'© OpenStreetMap-bidragsytere'
+    }).addTo(map);
+
+    const visibleMain = stops.filter(s=>s.step!==null);
+    const markerBounds=[];
+    stops.forEach((s,i)=>{
+      const cls = s.kind==='main'?'':s.kind;
+      const label = s.step!==null ? s.step : (s.kind==='airport'?'✈':'⚓');
+      const icon=L.divIcon({className:'',html:`<div class="marker-pin ${cls}">${label}</div>`,iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-18]});
+      const mapsUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat+','+s.lng)}`;
+      const popup=`<div class="popup-step">${s.step!==null?'Stopp '+s.step:'Transportpunkt'}</div><div class="popup-title">${s.name}</div><div class="popup-dates">${s.dates}${s.nights?' · '+s.nights:''}</div><div class="popup-note">${s.note}</div><a class="popup-link" href="${mapsUrl}" target="_blank" rel="noopener">Åpne i Google Maps</a>`;
+      L.marker([s.lat,s.lng],{icon}).addTo(map).bindPopup(popup);
+      markerBounds.push([s.lat,s.lng]);
+    });
+
+    const route = [
+      {from:0,to:1,type:'road',label:'🚗 til KUL'},
+      {from:1,to:2,type:'air',label:'✈️ KUL → KBR'},
+      {from:2,to:3,type:'road',label:'🚗 KBR → Kuala Besut'},
+      {from:3,to:4,type:'boat',label:'🛥️ til Perhentian'},
+      {from:4,to:5,type:'boat',label:'🛥️ direkte båt'},
+      {from:5,to:6,type:'boat',label:'🛥️ direkte båt'},
+      {from:6,to:7,type:'boat',label:'🛥️ Redang → Merang'},
+      {from:7,to:8,type:'road',label:'🚗 Merang → Terrapuri'},
+      {from:8,to:9,type:'road',label:'🚗 Terrapuri → TGG'},
+      {from:9,to:10,type:'air',label:'✈️ TGG → KUL'}
+    ];
+    const colors={road:'#e28b45',boat:'#1d8fb4',air:'#7856c5'};
+    route.forEach((r,idx)=>{
+      const a=stops[r.from], b=stops[r.to];
+      const opts={color:colors[r.type],weight:r.type==='air'?3:4,opacity:.88};
+      if(r.type==='air') opts.dashArray='9 8';
+      L.polyline([[a.lat,a.lng],[b.lat,b.lng]],opts).addTo(map).bindTooltip(r.label,{sticky:true});
+      if(idx>=2 && idx<=8){
+        const mid=[(a.lat+b.lat)/2,(a.lng+b.lng)/2];
+        L.marker(mid,{interactive:false,icon:L.divIcon({className:'',html:`<div class="route-label">${r.label}</div>`,iconAnchor:[42,8]})}).addTo(map);
+      }
+    });
+    map.fitBounds(markerBounds,{padding:[34,34]});
+
+    const timeline=document.getElementById('timeline');
+    visibleMain.forEach(s=>{
+      const el=document.createElement('article');el.className='stop';
+      el.innerHTML=`<div class="num">${s.step}</div><div><p class="date">${s.dates} · ${s.nights}</p><h3>${s.name}</h3><p>${s.note}</p></div>`;
+      el.addEventListener('click',()=>{map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),9),{duration:.8});});
+      timeline.appendChild(el);
+    });
+  </script>
+</body>
+</html>
